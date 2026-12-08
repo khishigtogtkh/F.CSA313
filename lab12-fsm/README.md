@@ -80,3 +80,7 @@ stateDiagram-v2
 `3 × (1 + 4 + 16 + 64 + 256 + 1024) = 4095` гүйцэтгэлийн **196** нь зөрчилтэй гарч, JUnit-ийн assertion дээр тест унасан ([checker-bug.txt](results/checker-bug.txt)). Хамгийн богино сөрөг жишээ нь **эхэнд 1 бохьтой үед `insertCoin → turnCrank`**. Машин `SOLD_OUT` төлөвт орсон ч `hasCoin` үнэн хэвээр үлдсэн тул **I3** зөрчигдсөн.
 
 B хэсгийн `readyTurnCrankWithLastGumballSellsOut` тест яг энэ дарааллыг гүйцэтгэсэн. Түүний шалгасан буцах утга `true`, төлөв `SOLD_OUT`, үлдэгдэл 0, гаргасан бохь 1 бүгд зөв байсан. Зөрчилтэй `hasCoin` талбарыг тэр тестийн assertion шалгаагүй.
+
+## D. Регресс тест ба засвар
+
+`dispensingLastGumballClearsCoin` регресс тест нь нэг бохьтой машинаас дээрх хоёр үйлдлийг тоглуулж, `SOLD_OUT` төлөвт `hasCoin()` худал байхыг шалгасан. Засварын өмнө **Tests run: 16, Failures: 1, Errors: 0, Skipped: 0** гарч, уг assertion `expected: <false> but was: <true>` гэж унасан ([mvn-test-regression-red.txt](results/mvn-test-regression-red.txt)).

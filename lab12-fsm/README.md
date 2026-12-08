@@ -44,3 +44,27 @@ stateDiagram-v2
     SOLD_OUT --> SOLD_OUT : turnCrank / үл тоомсорлоно, false
     SOLD_OUT --> IDLE : refill(n) [n > 0] / n ширхэг нэмнэ, true
 ```
+
+## B. Шилжилтийн тестүүд
+
+| № | Эх төлөв | Үйлдэл | Guard | Очих төлөв | Тестийн метод |
+|---:|---|---|---|---|---|
+| 1 | Эхлэл | `new GumballMachine(n)` | `n > 0` | IDLE | `startsIdleWithStock` |
+| 2 | Эхлэл | `new GumballMachine(n)` | `n == 0` | SOLD_OUT | `startsSoldOutWithoutStock` |
+| 3 | IDLE | `insertCoin` | — | READY | `idleInsertCoinBecomesReady` |
+| 4 | IDLE | `ejectCoin` | — | IDLE | `idleEjectCoinIsIgnored` |
+| 5 | IDLE | `turnCrank` | — | IDLE | `idleTurnCrankIsIgnored` |
+| 6 | IDLE | `refill(n)` | `n > 0` | IDLE | `idleRefillAddsStock` |
+| 7 | READY | `insertCoin` | — | READY | `readyInsertCoinRejectsExtraCoin` |
+| 8 | READY | `ejectCoin` | — | IDLE | `readyEjectCoinBecomesIdle` |
+| 9 | READY | `turnCrank` | `gumballs > 1` | IDLE | `readyTurnCrankWithStockLeftBecomesIdle` |
+| 10 | READY | `turnCrank` | `gumballs == 1` | SOLD_OUT | `readyTurnCrankWithLastGumballSellsOut` |
+| 11 | READY | `refill(n)` | `n > 0` | READY | `readyRefillAddsStock` |
+| 12 | SOLD_OUT | `insertCoin` | — | SOLD_OUT | `soldOutInsertCoinRejectsCoin` |
+| 13 | SOLD_OUT | `ejectCoin` | — | SOLD_OUT | `soldOutEjectCoinIsIgnored` |
+| 14 | SOLD_OUT | `turnCrank` | — | SOLD_OUT | `soldOutTurnCrankIsIgnored` |
+| 15 | SOLD_OUT | `refill(n)` | `n > 0` | IDLE | `soldOutRefillBecomesIdle` |
+
+Бүх төлөвт `refill(n <= 0)` нь `false` буцааж, машины төлөв болон тоолуурыг хэвээр үлдээнэ.
+
+`mvn clean test` ажиллуулахад **Tests run: 15, Failures: 0, Errors: 0, Skipped: 0** гарсан ([бүтэн гаралт](results/mvn-test-B.txt)). Тестүүд эхлэлийн хоёр нөхцөл болон загварын 13 шилжилтийн очих төлөв, буцах утга, үлдэгдэл, гаргасан бохины тоог сонгосон оролтоор баталгаажуулсан. Энэ хамралтаар үйлдлийн бүх дараалал болон `hasCoin` зэрэг тусад нь шалгаагүй талбарын инвариантыг батлах боломжгүй.

@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /home/hishigtogtokh/F.CSA313/lab14-ai-qa/../lab13/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/hishigtogtokh/F.CSA313/lab14-ai-qa
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collecting ... collected 9 items
+
+tests_ai_code_only/test_validators_code_only.py::test_observed_email_behavior[a@b.co-True] PASSED [ 11%]
+tests_ai_code_only/test_validators_code_only.py::test_observed_email_behavior[ab.co-False] PASSED [ 22%]
+tests_ai_code_only/test_validators_code_only.py::test_observed_email_behavior[a@test.com-False] PASSED [ 33%]
+tests_ai_code_only/test_validators_code_only.py::test_observed_email_behavior[a@@b.co-True] PASSED [ 44%]
+tests_ai_code_only/test_validators_code_only.py::test_observed_email_behavior[a@b-True] PASSED [ 55%]
+tests_ai_code_only/test_validators_code_only.py::test_observed_email_behavior[@b.co-True] PASSED [ 66%]
+tests_ai_code_only/test_validators_code_only.py::test_observed_password_behavior[abcde12-weak] PASSED [ 77%]
+tests_ai_code_only/test_validators_code_only.py::test_observed_password_behavior[abcdef12-strong] PASSED [ 88%]
+tests_ai_code_only/test_validators_code_only.py::test_observed_password_behavior[abcdefgh-medium] PASSED [100%]
+
+============================== 9 passed in 0.12s ===============================

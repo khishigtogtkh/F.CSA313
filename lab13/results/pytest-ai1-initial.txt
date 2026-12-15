@@ -1,0 +1,65 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/hishigtogtokh/F.CSA313/lab13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 60 items
+
+tests_ai1/test_calc.py ................................................. [ 81%]
+...FF......                                                              [100%]
+
+=================================== FAILURES ===================================
+_______ test_total_score_rejects_out_of_range_components[lab-above-max] ________
+
+components = (0, 41, 0, 0, 0)
+
+    @pytest.mark.parametrize(
+        "components",
+        [
+            pytest.param((-1, 0, 0, 0, 0), id="attendance-below-min"),
+            pytest.param((11, 0, 0, 0, 0), id="attendance-above-max"),
+            pytest.param((0, -1, 0, 0, 0), id="lab-below-min"),
+            pytest.param((0, 41, 0, 0, 0), id="lab-above-max"),
+            pytest.param((10, 41, 10, 10, 30), id="lab-would-push-total-over-100"),
+            pytest.param((0, 0, -1, 0, 0), id="quiz1-below-min"),
+            pytest.param((0, 0, 11, 0, 0), id="quiz1-above-max"),
+            pytest.param((0, 0, 0, -1, 0), id="quiz2-below-min"),
+            pytest.param((0, 0, 0, 11, 0), id="quiz2-above-max"),
+            pytest.param((0, 0, 0, 0, -1), id="exam-below-min"),
+            pytest.param((0, 0, 0, 0, 31), id="exam-above-max"),
+        ],
+    )
+    def test_total_score_rejects_out_of_range_components(components):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:119: Failed
+_ test_total_score_rejects_out_of_range_components[lab-would-push-total-over-100] _
+
+components = (10, 41, 10, 10, 30)
+
+    @pytest.mark.parametrize(
+        "components",
+        [
+            pytest.param((-1, 0, 0, 0, 0), id="attendance-below-min"),
+            pytest.param((11, 0, 0, 0, 0), id="attendance-above-max"),
+            pytest.param((0, -1, 0, 0, 0), id="lab-below-min"),
+            pytest.param((0, 41, 0, 0, 0), id="lab-above-max"),
+            pytest.param((10, 41, 10, 10, 30), id="lab-would-push-total-over-100"),
+            pytest.param((0, 0, -1, 0, 0), id="quiz1-below-min"),
+            pytest.param((0, 0, 11, 0, 0), id="quiz1-above-max"),
+            pytest.param((0, 0, 0, -1, 0), id="quiz2-below-min"),
+            pytest.param((0, 0, 0, 11, 0), id="quiz2-above-max"),
+            pytest.param((0, 0, 0, 0, -1), id="exam-below-min"),
+            pytest.param((0, 0, 0, 0, 31), id="exam-above-max"),
+        ],
+    )
+    def test_total_score_rejects_out_of_range_components(components):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:119: Failed
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_components[lab-above-max]
+FAILED tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_components[lab-would-push-total-over-100]
+========================= 2 failed, 58 passed in 0.15s =========================

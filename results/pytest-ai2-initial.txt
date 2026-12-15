@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/hishigtogtokh/F.CSA313/lab13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 4 items
+
+tests_ai2/test_calc.py FFFF                                              [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_letter_grade _______________________________
+
+    def test_letter_grade():
+>       assert letter_grade(95) == "A"
+               ^^^^^^^^^^^^
+E       NameError: name 'letter_grade' is not defined
+
+tests_ai2/test_calc.py:4: NameError
+___________________________________ test_gpa ___________________________________
+
+    def test_gpa():
+>       assert gpa([90, 80, 70]) == 80.0
+               ^^^
+E       NameError: name 'gpa' is not defined
+
+tests_ai2/test_calc.py:15: NameError
+_______________________________ test_scholarship _______________________________
+
+    def test_scholarship():
+>       assert scholarship(3.8, 15, False) == 100
+               ^^^^^^^^^^^
+E       NameError: name 'scholarship' is not defined
+
+tests_ai2/test_calc.py:23: NameError
+_______________________________ test_total_score _______________________________
+
+    def test_total_score():
+>       assert total_score(10, 40, 10, 10, 30) == 100
+               ^^^^^^^^^^^
+E       NameError: name 'total_score' is not defined
+
+tests_ai2/test_calc.py:37: NameError
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_letter_grade - NameError: name 'letter_gr...
+FAILED tests_ai2/test_calc.py::test_gpa - NameError: name 'gpa' is not defined
+FAILED tests_ai2/test_calc.py::test_scholarship - NameError: name 'scholarshi...
+FAILED tests_ai2/test_calc.py::test_total_score - NameError: name 'total_scor...
+============================== 4 failed in 0.46s ===============================

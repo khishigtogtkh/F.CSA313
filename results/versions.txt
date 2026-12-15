@@ -1,0 +1,4 @@
+Python 3.12.3
+pytest 8.4.2
+v24.24.0
+Version 1.62.1

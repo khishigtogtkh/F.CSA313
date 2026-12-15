@@ -1,0 +1,99 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /home/hishigtogtokh/F.CSA313/lab14-ai-qa/../lab13/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/hishigtogtokh/F.CSA313/lab14-ai-qa
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collecting ... collected 14 items
+
+tests_ai/test_validators.py::test_email_matches_docstring[valid] PASSED  [  7%]
+tests_ai/test_validators.py::test_email_matches_docstring[missing-at] PASSED [ 14%]
+tests_ai/test_validators.py::test_email_matches_docstring[multiple-at] FAILED [ 21%]
+tests_ai/test_validators.py::test_email_matches_docstring[missing-domain-dot] FAILED [ 28%]
+tests_ai/test_validators.py::test_email_matches_docstring[missing-local-part] FAILED [ 35%]
+tests_ai/test_validators.py::test_email_matches_docstring[blocked-domain] PASSED [ 42%]
+tests_ai/test_validators.py::test_email_matches_docstring[literal-domain-dot] PASSED [ 50%]
+tests_ai/test_validators.py::test_email_matches_docstring[literal-blocked-domain] PASSED [ 57%]
+tests_ai/test_validators.py::test_password_matches_docstring[abcde12-weak] PASSED [ 64%]
+tests_ai/test_validators.py::test_password_matches_docstring[abcdef12-strong] PASSED [ 71%]
+tests_ai/test_validators.py::test_password_matches_docstring[abcdefgh-medium] PASSED [ 78%]
+tests_ai/test_validators.py::test_password_matches_docstring[12345678-medium] PASSED [ 85%]
+tests_ai/test_validators.py::test_password_matches_docstring[!!!!!!!!-medium] PASSED [ 92%]
+tests_ai/test_validators.py::test_password_matches_docstring[1234567a!-strong] PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_email_matches_docstring[multiple-at] ___________________
+
+email = 'a@@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid"),
+            pytest.param("ab.co", False, id="missing-at"),
+            pytest.param("a@@b.co", False, id="multiple-at"),
+            pytest.param("a@b", False, id="missing-domain-dot"),
+            pytest.param("@b.co", False, id="missing-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@.com", True, id="literal-domain-dot"),
+            pytest.param("A@TEST.COM", True, id="literal-blocked-domain"),
+        ],
+    )
+    def test_email_matches_docstring(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.co')
+
+tests_ai/test_validators.py:20: AssertionError
+_______________ test_email_matches_docstring[missing-domain-dot] _______________
+
+email = 'a@b', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid"),
+            pytest.param("ab.co", False, id="missing-at"),
+            pytest.param("a@@b.co", False, id="multiple-at"),
+            pytest.param("a@b", False, id="missing-domain-dot"),
+            pytest.param("@b.co", False, id="missing-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@.com", True, id="literal-domain-dot"),
+            pytest.param("A@TEST.COM", True, id="literal-blocked-domain"),
+        ],
+    )
+    def test_email_matches_docstring(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b')
+
+tests_ai/test_validators.py:20: AssertionError
+_______________ test_email_matches_docstring[missing-local-part] _______________
+
+email = '@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid"),
+            pytest.param("ab.co", False, id="missing-at"),
+            pytest.param("a@@b.co", False, id="multiple-at"),
+            pytest.param("a@b", False, id="missing-domain-dot"),
+            pytest.param("@b.co", False, id="missing-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@.com", True, id="literal-domain-dot"),
+            pytest.param("A@TEST.COM", True, id="literal-blocked-domain"),
+        ],
+    )
+    def test_email_matches_docstring(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai/test_validators.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_matches_docstring[multiple-at]
+FAILED tests_ai/test_validators.py::test_email_matches_docstring[missing-domain-dot]
+FAILED tests_ai/test_validators.py::test_email_matches_docstring[missing-local-part]
+========================= 3 failed, 11 passed in 0.13s =========================

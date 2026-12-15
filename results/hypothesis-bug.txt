@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/hishigtogtokh/F.CSA313/lab13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 16 items
+
+tests_hypothesis/test_properties.py .........F......                     [100%]
+
+=================================== FAILURES ===================================
+____________ test_total_score_rejects_out_of_range_field[lab-above] ____________
+
+field = 'lab', side = 'above'
+
+    @pytest.mark.parametrize("field,side", INVALID_CASES)
+>   @given(fields=VALID_FIELDS, data=st.data())
+                   ^^^^^^^^^^^^^^
+
+tests_hypothesis/test_properties.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field = 'lab', side = 'above'
+fields = {'att': 0, 'exam': 0, 'lab': 0, 'quiz1': 0, ...}, data = data(...)
+
+    @pytest.mark.parametrize("field,side", INVALID_CASES)
+    @given(fields=VALID_FIELDS, data=st.data())
+    def test_total_score_rejects_out_of_range_field(field, side, fields, data):
+        limit = SCORE_LIMITS[field]
+        if side == "below":
+            outside = st.integers(min_value=-1000, max_value=-1)
+        else:
+            outside = st.integers(min_value=limit + 1, max_value=limit + 1000)
+        invalid_fields = {**fields, field: data.draw(outside, label=field)}
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_out_of_range_field(
+E           field='lab',
+E           side='above',
+E           fields={'att': 0,
+E               'lab': 0,
+E               'quiz1': 0,
+E               'quiz2': 0,
+E               'exam': 0},  # or any other generated value
+E           data=data(...),
+E       )
+E       Draw 1 (lab): 41
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/hishigtogtokh/F.CSA313/lab13/calc.py:64
+
+tests_hypothesis/test_properties.py:65: Failed
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_out_of_range_field[lab-above]
+========================= 1 failed, 15 passed in 1.66s =========================

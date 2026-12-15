@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /tmp/lab13-full.Xz2Pku
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 110 items
+
+tests_ai1/test_calc.py ................................................. [ 44%]
+...xx......                                                              [ 54%]
+tests_ai1/test_coverage_iteration.py ...                                 [ 57%]
+tests_ai2/test_calc.py ....                                              [ 60%]
+tests_ai2/test_coverage_iteration.py x                                   [ 61%]
+tests_hypothesis/test_properties.py ...............x                     [ 76%]
+tests_pynguin/test_calc.py .x.......................x                    [100%]
+
+======================== 104 passed, 6 xfailed in 3.35s ========================

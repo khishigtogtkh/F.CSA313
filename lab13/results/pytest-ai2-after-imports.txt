@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/hishigtogtokh/F.CSA313/lab13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 4 items
+
+tests_ai2/test_calc.py .FF.                                              [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_gpa ___________________________________
+
+    def test_gpa():
+>       assert gpa([90, 80, 70]) == 80.0
+E       assert 3.0 == 80.0
+E        +  where 3.0 = gpa([90, 80, 70])
+
+tests_ai2/test_calc.py:17: AssertionError
+_______________________________ test_scholarship _______________________________
+
+    def test_scholarship():
+        assert scholarship(3.8, 15, False) == 100
+        assert scholarship(3.4, 12, False) == 70
+        assert scholarship(3.0, 10, False) == 50
+        assert scholarship(3.5, 15, True) == 0
+        with pytest.raises(ValueError):
+            scholarship(-1, 10, False)
+        with pytest.raises(ValueError):
+            scholarship(4.1, 10, False)
+        with pytest.raises(ValueError):
+            scholarship(3.8, -1, False)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:35: Failed
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_gpa - assert 3.0 == 80.0
+FAILED tests_ai2/test_calc.py::test_scholarship - Failed: DID NOT RAISE <clas...
+========================= 2 failed, 2 passed in 0.34s ==========================

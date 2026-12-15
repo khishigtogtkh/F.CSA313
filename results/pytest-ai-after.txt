@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /home/hishigtogtokh/F.CSA313/lab14-ai-qa/../lab13/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/hishigtogtokh/F.CSA313/lab14-ai-qa
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collecting ... collected 14 items
+
+tests_ai/test_validators.py::test_email_matches_docstring[valid] PASSED  [  7%]
+tests_ai/test_validators.py::test_email_matches_docstring[missing-at] PASSED [ 14%]
+tests_ai/test_validators.py::test_email_matches_docstring[multiple-at] PASSED [ 21%]
+tests_ai/test_validators.py::test_email_matches_docstring[missing-domain-dot] PASSED [ 28%]
+tests_ai/test_validators.py::test_email_matches_docstring[missing-local-part] PASSED [ 35%]
+tests_ai/test_validators.py::test_email_matches_docstring[blocked-domain] PASSED [ 42%]
+tests_ai/test_validators.py::test_email_matches_docstring[literal-domain-dot] PASSED [ 50%]
+tests_ai/test_validators.py::test_email_matches_docstring[literal-blocked-domain] PASSED [ 57%]
+tests_ai/test_validators.py::test_password_matches_docstring[abcde12-weak] PASSED [ 64%]
+tests_ai/test_validators.py::test_password_matches_docstring[abcdef12-strong] PASSED [ 71%]
+tests_ai/test_validators.py::test_password_matches_docstring[abcdefgh-medium] PASSED [ 78%]
+tests_ai/test_validators.py::test_password_matches_docstring[12345678-medium] PASSED [ 85%]
+tests_ai/test_validators.py::test_password_matches_docstring[!!!!!!!!-medium] PASSED [ 92%]
+tests_ai/test_validators.py::test_password_matches_docstring[1234567a!-strong] PASSED [100%]
+
+============================== 14 passed in 0.13s ==============================

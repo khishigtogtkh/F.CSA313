@@ -15,12 +15,18 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр тооны үржвэр. */
+    /**
+     * Хоёр тооны үржвэр. Үр дүн int-ийн мужаас хальсан үед доод 32 битийг буцаана.
+     */
     public int multiply(int a, int b) {
         return a * b;
     }
 
-    /** Хоёр тооны бүхэл хуваалт. */
+    /**
+     * Хоёр тооны бүхэл хуваалт. Бутархай хэсгийг тэг рүү тасална.
+     *
+     * @throws IllegalArgumentException хуваарь тэг үед
+     */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");

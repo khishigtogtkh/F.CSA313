@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * ЭХЛЭЛИЙН тестүүд — ангиудын ДУНДААС авсан "аюулгүй" утгууд.
@@ -66,5 +68,84 @@ class TicketPricingTest {
     @DisplayName("finalPrice: 10 хүний бүлэг, энгийн өдөр 8500")
     void groupDiscountWeekday() {
         assertEquals(8500, tp.finalPrice(30, false, 10));
+    }
+
+    @ParameterizedTest(name = "{0}: {arguments}")
+    @CsvSource({
+        "T03, 0, 0",
+        "T04, 1, 0",
+        "T05, 4, 0",
+        "T06, 5, 0",
+        "T07, 6, 5000",
+        "T08, 7, 5000",
+        "T09, 16, 5000",
+        "T10, 17, 5000",
+        "T11, 18, 10000",
+        "T12, 19, 10000",
+        "T13, 63, 10000",
+        "T14, 64, 10000",
+        "T15, 65, 4000",
+        "T16, 66, 4000",
+        "T17, 119, 4000",
+        "T18, 120, 4000"
+    })
+    void basePriceAtBoundaries(String id, int age, int expected) {
+        assertEquals(expected, tp.basePrice(age), id);
+    }
+
+    @ParameterizedTest(name = "{0}: {arguments}")
+    @CsvSource({
+        "T01, -2",
+        "T02, -1",
+        "T19, 121",
+        "T20, 122"
+    })
+    void basePriceRejectsInvalidAge(String id, int age) {
+        assertThrows(IllegalArgumentException.class, () -> tp.basePrice(age), id);
+    }
+
+    @ParameterizedTest(name = "{0}: {arguments}")
+    @CsvSource({
+        "T21, 30, false, -1",
+        "T22, 30, false, 0"
+    })
+    void finalPriceRejectsInvalidGroup(String id, int age, boolean weekend, int groupSize) {
+        assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(age, weekend, groupSize), id);
+    }
+
+    @ParameterizedTest(name = "{0}: {arguments}")
+    @CsvSource({
+        "T23, -1, false, 1",
+        "T24, 121, false, 1"
+    })
+    void finalPriceRejectsInvalidAge(String id, int age, boolean weekend, int groupSize) {
+        assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(age, weekend, groupSize), id);
+    }
+
+    @ParameterizedTest(name = "{0}: {arguments}")
+    @CsvSource({
+        "T25, 3, false, 9, 0",
+        "T26, 3, false, 10, 0",
+        "T27, 3, true, 9, 0",
+        "T28, 3, true, 10, 0",
+        "T29, 12, false, 9, 5000",
+        "T30, 12, false, 10, 4250",
+        "T31, 12, true, 9, 6000",
+        "T32, 12, true, 10, 5100",
+        "T33, 30, false, 9, 10000",
+        "T34, 30, false, 10, 8500",
+        "T35, 30, true, 9, 12000",
+        "T36, 30, true, 10, 10200",
+        "T37, 70, false, 9, 4000",
+        "T38, 70, false, 10, 3400",
+        "T39, 70, true, 9, 4800",
+        "T40, 70, true, 10, 4080",
+        "T41, 30, false, 1, 10000",
+        "T42, 30, false, 2, 10000",
+        "T43, 30, false, 8, 10000",
+        "T44, 30, false, 11, 8500"
+    })
+    void finalPriceMatchesSpecification(String id, int age, boolean weekend, int groupSize, int expected) {
+        assertEquals(expected, tp.finalPrice(age, weekend, groupSize), id);
     }
 }
